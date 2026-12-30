@@ -8,17 +8,19 @@ PyroStudio solo acepta las extensiones cuyo ID autoriza, y **cada tienda asigna 
 
 | Copia | ID | Cuándo se conoce |
 |---|---|---|
-| Cargada desde la carpeta (desarrollo) | `aljiahfgokeoenmopkcddhmabjahgfjh` | Ya, por la `key` del `manifest.json` |
 | Chrome Web Store | `ddngcmnjkbaoioajkidjdbkgcafnliga` | Ya, lo asignó la tienda al subir el paquete |
+| Cargada desde la carpeta (desarrollo) | `ddngcmnjkbaoioajkidjdbkgcafnliga`, el mismo de Chrome | Ya, por la `key` del `manifest.json`, que es la clave pública de la tienda |
 | Microsoft Edge Add-ons | Lo asigna la tienda, distinto al de Chrome | A más tardar al publicar: es la última parte de la dirección de la ficha |
 
 La tienda de Chrome rechaza un primer envío cuyo manifiesto tenga `key`, por eso `build.sh` la quita del paquete.
 
+Como comparten el ID, no se pueden tener en el mismo perfil de Chrome la copia de la tienda y la de desarrollo: usa un perfil para cada una.
+
 ## Orden recomendado
 
 1. **Crear las cuentas.** [Chrome Web Store](https://chrome.google.com/webstore/devconsole) pide verificación en dos pasos y un pago único. [Edge](https://partner.microsoft.com/dashboard/microsoftedge) es gratis.
-2. **Subir el paquete a Chrome, sin enviarlo a revisión.** *Add new item*, elegir el ZIP. Anotar el *Item ID* y, en *Package > View public key*, copiar la clave pública.
-3. **Poner esa clave pública en `key`** del `manifest.json`. Así la copia de desarrollo queda con el mismo ID que la tienda.
+2. **Subir el paquete a Chrome, sin enviarlo a revisión (hecho).** *Add new item*, elegir el ZIP. Anotar el *Item ID* y, en *Package > View public key*, copiar la clave pública.
+3. **Poner esa clave pública en `key`** del `manifest.json` (hecho). Así la copia de desarrollo queda con el mismo ID que la tienda.
 4. **Autorizar en PyroStudio** el ID de Chrome (`ddngcmnjkbaoioajkidjdbkgcafnliga`) y publicar esa versión de PyroStudio.
 5. **Enviar a revisión en Chrome** sin la publicación automática (*desmarcar la casilla al enviar*). Aprobada, hay 30 días para publicarla a mano: hacerlo cuando la versión de PyroStudio del paso 4 ya esté disponible.
 6. **Edge:** enviarla con visibilidad *Hidden*. Una vez aprobada, tomar su ID, autorizarlo en PyroStudio, publicar esa versión y cambiar la visibilidad a *Public*.
