@@ -1,31 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Ragnos</title>
-    <style>
-      :root { color-scheme: light dark; }
-      body { margin: 0; padding: 12px; font: 13px/1.5 system-ui, sans-serif; }
-      form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      input { flex: 1 1 240px; padding: 5px 8px; font: inherit; }
-      button { padding: 5px 12px; font: inherit; }
-      #status { margin: 12px 0; }
-      details { margin-bottom: 8px; border: 1px solid #8886; border-radius: 4px; }
-      summary { padding: 6px 10px; cursor: pointer; overflow-wrap: anywhere; }
-      pre {
-        margin: 0; padding: 10px; max-height: 360px; overflow: auto;
-        border-top: 1px solid #8886; white-space: pre-wrap; overflow-wrap: anywhere;
-      }
-    </style>
+    <link rel="stylesheet" href="panel.css">
   </head>
   <body>
-    <form id="probe-form">
-      <label for="base-url">URL base</label>
-      <input id="base-url" type="url" value="http://localhost:8080" required spellcheck="false">
-      <button id="probe" type="submit">Probar rutas</button>
+    <form id="explore-form">
+      <label for="base-url" data-i18n="baseUrlLabel"></label>
+      <input id="base-url" type="url" required spellcheck="false" autocomplete="off">
+      <button id="detect" type="button" data-i18n="detectButton" data-i18n-title="detectHint"></button>
+      <button id="explore" type="submit" class="primary" data-i18n="exploreButton"></button>
     </form>
-    <p id="status" role="status">Listo.</p>
-    <div id="results"></div>
+    <p id="status" role="status"></p>
+    <div id="tools" hidden>
+      <label for="filter" data-i18n="filterLabel"></label>
+      <input id="filter" type="search" spellcheck="false" autocomplete="off">
+      <button id="check" type="button" data-i18n="checkButton" data-i18n-title="checkHint"></button>
+      <a id="docs" target="_blank" rel="noopener" data-i18n="docsLink"></a>
+    </div>
+    <div id="modules"></div>
+    <script src="page.js"></script>
+    <script src="spec.js"></script>
     <script src="panel.js"></script>
   </body>
 </html>

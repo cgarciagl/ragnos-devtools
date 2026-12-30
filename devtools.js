@@ -1,1 +1,1 @@
-chrome.devtools.panels.create("Ragnos", "", "panel.html");
+chrome.devtools.panels.create("Ragnos", "icons/icon32.png", "panel.html");

@@ -1,0 +1,116 @@
+{
+  "extDescription": {
+    "message": "DevTools panel to explore the modules and fields of a Ragnos application."
+  },
+  "htmlLang": {
+    "message": "en"
+  },
+  "baseUrlLabel": {
+    "message": "Base URL"
+  },
+  "detectButton": {
+    "message": "Detect"
+  },
+  "detectHint": {
+    "message": "Take the URL from the open tab"
+  },
+  "exploreButton": {
+    "message": "Explore"
+  },
+  "filterLabel": {
+    "message": "Filter"
+  },
+  "checkButton": {
+    "message": "Check pages"
+  },
+  "checkHint": {
+    "message": "Requests each module with your session and shows the answer"
+  },
+  "docsLink": {
+    "message": "API documentation"
+  },
+  "openModule": {
+    "message": "Open the module"
+  },
+  "fieldCount": {
+    "message": "$1 fields"
+  },
+  "colField": {
+    "message": "Field"
+  },
+  "colLabel": {
+    "message": "Label"
+  },
+  "colType": {
+    "message": "Type"
+  },
+  "colRequired": {
+    "message": "Required"
+  },
+  "colDetails": {
+    "message": "Details"
+  },
+  "yes": {
+    "message": "Yes"
+  },
+  "readOnly": {
+    "message": "read-only"
+  },
+  "options": {
+    "message": "Options: $1"
+  },
+  "ready": {
+    "message": "Ready. Click Explore to read the modules."
+  },
+  "loading": {
+    "message": "Reading the modules of $1…"
+  },
+  "found": {
+    "message": "$1 modules in $2."
+  },
+  "empty": {
+    "message": "The API publishes no modules. Add them to $$Ragnos_openapi_controllers in app/Config/RagnosConfig.php."
+  },
+  "checking": {
+    "message": "Checking $1 of $2…"
+  },
+  "checked": {
+    "message": "$1 of $2 pages answered correctly."
+  },
+  "answerNone": {
+    "message": "no answer"
+  },
+  "answerLogin": {
+    "message": "asks to sign in"
+  },
+  "answerForbidden": {
+    "message": "no permission"
+  },
+  "answerRedirect": {
+    "message": "redirects to $1"
+  },
+  "errorPage": {
+    "message": "This tab cannot be read. Open your Ragnos application and click Detect."
+  },
+  "errorUrl": {
+    "message": "The URL is not valid."
+  },
+  "errorOrigin": {
+    "message": "Only the site in the open tab ($1) can be explored. Open the other site in the tab and try again."
+  },
+  "errorNotFound": {
+    "message": "$1 was not found. Check the base URL and that the site is a Ragnos application with OpenAPI."
+  },
+  "errorDenied": {
+    "message": "The application does not show its API description. In production, sign in as an administrator; it may also be turned off with $$Ragnos_openapi_enabled."
+  },
+  "errorServer": {
+    "message": "The server answered with error $1. Check the logs in writable/logs."
+  },
+  "errorTimeout": {
+    "message": "The server took too long to answer."
+  },
+  "errorNetwork": {
+    "message": "The request could not be completed. Check that the server is still running."
+  }
+}

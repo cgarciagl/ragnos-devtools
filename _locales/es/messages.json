@@ -1,0 +1,116 @@
+{
+  "extDescription": {
+    "message": "Panel de DevTools para explorar los módulos y campos de una aplicación Ragnos."
+  },
+  "htmlLang": {
+    "message": "es"
+  },
+  "baseUrlLabel": {
+    "message": "URL base"
+  },
+  "detectButton": {
+    "message": "Detectar"
+  },
+  "detectHint": {
+    "message": "Tomar la URL de la pestaña abierta"
+  },
+  "exploreButton": {
+    "message": "Explorar"
+  },
+  "filterLabel": {
+    "message": "Filtrar"
+  },
+  "checkButton": {
+    "message": "Comprobar páginas"
+  },
+  "checkHint": {
+    "message": "Abre cada módulo con tu sesión y muestra qué responde"
+  },
+  "docsLink": {
+    "message": "Documentación de la API"
+  },
+  "openModule": {
+    "message": "Abrir el módulo"
+  },
+  "fieldCount": {
+    "message": "$1 campos"
+  },
+  "colField": {
+    "message": "Campo"
+  },
+  "colLabel": {
+    "message": "Etiqueta"
+  },
+  "colType": {
+    "message": "Tipo"
+  },
+  "colRequired": {
+    "message": "Obligatorio"
+  },
+  "colDetails": {
+    "message": "Detalles"
+  },
+  "yes": {
+    "message": "Sí"
+  },
+  "readOnly": {
+    "message": "solo lectura"
+  },
+  "options": {
+    "message": "Opciones: $1"
+  },
+  "ready": {
+    "message": "Listo. Pulsa Explorar para leer los módulos."
+  },
+  "loading": {
+    "message": "Leyendo los módulos de $1…"
+  },
+  "found": {
+    "message": "$1 módulos en $2."
+  },
+  "empty": {
+    "message": "La API no publica ningún módulo. Agrégalos en $$Ragnos_openapi_controllers, en app/Config/RagnosConfig.php."
+  },
+  "checking": {
+    "message": "Comprobando $1 de $2…"
+  },
+  "checked": {
+    "message": "$1 de $2 páginas respondieron bien."
+  },
+  "answerNone": {
+    "message": "sin respuesta"
+  },
+  "answerLogin": {
+    "message": "pide iniciar sesión"
+  },
+  "answerForbidden": {
+    "message": "sin permiso"
+  },
+  "answerRedirect": {
+    "message": "redirige a $1"
+  },
+  "errorPage": {
+    "message": "No se puede leer esta pestaña. Abre tu aplicación Ragnos y pulsa Detectar."
+  },
+  "errorUrl": {
+    "message": "La URL no es válida."
+  },
+  "errorOrigin": {
+    "message": "Solo se puede explorar el sitio de la pestaña abierta ($1). Abre el otro sitio en la pestaña y vuelve a intentarlo."
+  },
+  "errorNotFound": {
+    "message": "No se encontró $1. Revisa la URL base y que el sitio sea una aplicación Ragnos con OpenAPI."
+  },
+  "errorDenied": {
+    "message": "La aplicación no muestra la descripción de su API. En producción, inicia sesión como administrador; también puede estar desactivada con $$Ragnos_openapi_enabled."
+  },
+  "errorServer": {
+    "message": "El servidor respondió con un error $1. Revisa los registros en writable/logs."
+  },
+  "errorTimeout": {
+    "message": "El servidor tardó demasiado en responder."
+  },
+  "errorNetwork": {
+    "message": "No se pudo completar la petición. Revisa que el servidor siga activo."
+  }
+}
