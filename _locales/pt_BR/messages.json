@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Painel do DevTools para explorar os módulos e campos de uma aplicação Ragnos."
+    "message": "Painel do DevTools para aplicações Ragnos: módulos, campos, requisições, permissões e consultas SQL."
   },
   "htmlLang": {
     "message": "pt"
@@ -112,5 +112,254 @@
   },
   "errorNetwork": {
     "message": "Não foi possível concluir a requisição. Verifique se o servidor continua ativo."
+  },
+  "tabModules": {
+    "message": "Módulos"
+  },
+  "tabRequests": {
+    "message": "Requisições"
+  },
+  "clearButton": {
+    "message": "Limpar"
+  },
+  "onlyProblems": {
+    "message": "Só com problemas"
+  },
+  "includeData": {
+    "message": "Incluir dados ao copiar"
+  },
+  "includeDataHint": {
+    "message": "Senhas, tokens e cookies nunca são copiados"
+  },
+  "detailLabel": {
+    "message": "Detalhes da requisição"
+  },
+  "requestsEmpty": {
+    "message": "Use a sua aplicação: cada requisição aparecerá aqui. Elas são anotadas enquanto o DevTools está aberto."
+  },
+  "requestsFound": {
+    "message": "Requisições: $1. Com problemas: $2."
+  },
+  "rowCounts": {
+    "message": "$1 registros"
+  },
+  "countOf": {
+    "message": "$1 de $2"
+  },
+  "permissions": {
+    "message": "Permissões"
+  },
+  "actOpen": {
+    "message": "Abrir"
+  },
+  "actList": {
+    "message": "Listar"
+  },
+  "actSearch": {
+    "message": "Buscar na lista"
+  },
+  "actSave": {
+    "message": "Salvar"
+  },
+  "actForm": {
+    "message": "Abrir registro"
+  },
+  "actNew": {
+    "message": "Novo registro"
+  },
+  "actDelete": {
+    "message": "Excluir"
+  },
+  "actLookup": {
+    "message": "Buscar em um campo"
+  },
+  "actHistory": {
+    "message": "Histórico"
+  },
+  "actBulk": {
+    "message": "Ação em massa"
+  },
+  "actImport": {
+    "message": "Importar"
+  },
+  "actFilters": {
+    "message": "Filtros salvos"
+  },
+  "actReport": {
+    "message": "Relatório"
+  },
+  "actFile": {
+    "message": "Arquivo"
+  },
+  "probServer": {
+    "message": "O servidor falhou (erro $1)."
+  },
+  "probForbidden": {
+    "message": "Sem permissão (403)."
+  },
+  "probExpired": {
+    "message": "O token de segurança (CSRF) está ausente ou expirou. Recarregue a página."
+  },
+  "probCancelled": {
+    "message": "O navegador cancelou a requisição."
+  },
+  "probValidation": {
+    "message": "Não foi salvo: há campos com erro."
+  },
+  "probRejected": {
+    "message": "A aplicação rejeitou a requisição."
+  },
+  "probStatus": {
+    "message": "O servidor respondeu $1."
+  },
+  "request": {
+    "message": "Requisição"
+  },
+  "answer": {
+    "message": "Resposta"
+  },
+  "group": {
+    "message": "Grupo do usuário"
+  },
+  "noGroup": {
+    "message": "sem sessão"
+  },
+  "none": {
+    "message": "nenhuma"
+  },
+  "sourceFile": {
+    "message": "Controlador"
+  },
+  "table": {
+    "message": "Tabela"
+  },
+  "colModule": {
+    "message": "Módulo"
+  },
+  "where": {
+    "message": "Onde"
+  },
+  "yourCode": {
+    "message": "No seu código"
+  },
+  "whatHappened": {
+    "message": "O que aconteceu"
+  },
+  "access": {
+    "message": "Por que não vejo?"
+  },
+  "sent": {
+    "message": "Enviado"
+  },
+  "emptyValue": {
+    "message": "(vazio)"
+  },
+  "queries": {
+    "message": "Consultas SQL"
+  },
+  "noQueries": {
+    "message": "Sem consultas próprias."
+  },
+  "internalQueries": {
+    "message": "$1 consultas internas (estrutura de tabelas e usuário)"
+  },
+  "moreQueries": {
+    "message": "Mostrando $1 de $2 consultas."
+  },
+  "failed": {
+    "message": "falhou"
+  },
+  "loadingRecord": {
+    "message": "Lendo as consultas e as permissões…"
+  },
+  "recordGone": {
+    "message": "As consultas e as permissões desta requisição não estão mais disponíveis: ficam guardadas por uma hora e só para a sessão que a fez."
+  },
+  "helperMissing": {
+    "message": "Para ver também as consultas SQL, as permissões e os filtros, adicione o arquivo auxiliar ao seu projeto (só funciona em desenvolvimento)."
+  },
+  "helperLink": {
+    "message": "Como adicionar"
+  },
+  "helperUrl": {
+    "message": "https://ragnos.build/docs/en/herramientas/devtools/#ayudante"
+  },
+  "accForbidden": {
+    "message": "O usuário ($1) não pode entrar neste módulo."
+  },
+  "accDenied": {
+    "message": "Exige um destes grupos: $1. É pedido por checkUserInGroup(), em $2"
+  },
+  "accGuard": {
+    "message": "O código limita o acesso: $1, em $2"
+  },
+  "accGranted": {
+    "message": "Ações permitidas ao usuário ($1): $2"
+  },
+  "accMissing": {
+    "message": "Não permitidas: $1. São definidas em setPermissions() ou na matriz de Grupos de usuários."
+  },
+  "accNoLimits": {
+    "message": "O módulo não limita ações por grupo."
+  },
+  "accModuleOff": {
+    "message": "O módulo tem desativado para todos: $1 (setCanInsert, setCanUpdate, setCanDelete)."
+  },
+  "accFilters": {
+    "message": "_filters() pode ocultar registros: $1. Verifique a condição no WHERE das consultas."
+  },
+  "accSearch": {
+    "message": "Há uma busca ativa: $1"
+  },
+  "accGridFilter": {
+    "message": "A lista tem filtros por coluna ativos."
+  },
+  "accMaster": {
+    "message": "Só aparecem os registros do mestre $1"
+  },
+  "accCounts": {
+    "message": "Registros encontrados: $1."
+  },
+  "copyForAi": {
+    "message": "Copiar para a IA"
+  },
+  "copyForAiHint": {
+    "message": "Copia um resumo da requisição para colar em um assistente, com ? no lugar dos dados"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copyFailed": {
+    "message": "Não foi possível copiar"
+  },
+  "aiTitle": {
+    "message": "Requisição de uma aplicação Ragnos: $1"
+  },
+  "aiIntro": {
+    "message": "Ragnos é um framework PHP baseado no CodeIgniter 4. Guia para assistentes: $1"
+  },
+  "aiHidden": {
+    "message": "Os dados foram substituídos por ?."
+  },
+  "aiWithData": {
+    "message": "Inclui dados da aplicação. Senhas, tokens e cookies estão ocultos."
+  },
+  "fieldNone": {
+    "message": "Selecione um campo de um formulário do Ragnos no painel Elementos."
+  },
+  "rules": {
+    "message": "Regras"
+  },
+  "blocked": {
+    "message": "Bloqueado na página"
+  },
+  "lastError": {
+    "message": "Último erro"
+  },
+  "declaredAt": {
+    "message": "Declarado em"
+  },
+  "fieldNoRecord": {
+    "message": "As regras e a linha do código vêm do arquivo auxiliar. Se você já o adicionou, recarregue a página com o DevTools aberto."
   }
 }

@@ -1,20 +1,10 @@
 const SPEC_PATH = "/api/openapi.json";
-const $ = (id) => document.getElementById(id);
-const t = (key, ...args) => chrome.i18n.getMessage(key, args.map(String)) || key;
 
 let detected = null; // lo último que se leyó de la pestaña: { origin, url }
 let detection = 0;
 let entry = null; // URL base ya comprobada, con /index.php si el servidor lo necesita
 let modules = [];
 let busy = false;
-
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  // textContent: lo que responde el servidor nunca se interpreta como HTML.
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
 
 function setStatus(key, ...args) {
   $("status").textContent = t(key, ...args);
@@ -222,13 +212,24 @@ async function run(task) {
   }
 }
 
-for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
-for (const node of document.querySelectorAll("[data-i18n-title]")) node.title = t(node.dataset.i18nTitle);
-document.documentElement.lang = t("htmlLang");
-
-const applyTheme = (theme) => document.documentElement.classList.toggle("dark", theme === "dark");
-applyTheme(chrome.devtools.panels.themeName);
-chrome.devtools.panels.setThemeChangeHandler?.(applyTheme);
+const TABS = ["modules", "requests"];
+function showTab(name) {
+  for (const tab of TABS) {
+    const active = tab === name;
+    $(`tab-${tab}`).setAttribute("aria-selected", active);
+    $(`tab-${tab}`).tabIndex = active ? 0 : -1;
+    $(`view-${tab}`).hidden = !active;
+  }
+}
+for (const [index, tab] of TABS.entries()) {
+  $(`tab-${tab}`).addEventListener("click", () => showTab(tab));
+  $(`tab-${tab}`).addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const other = TABS[(index + 1) % TABS.length];
+    showTab(other);
+    $(`tab-${other}`).focus();
+  });
+}
 
 $("explore-form").addEventListener("submit", (event) => {
   event.preventDefault();

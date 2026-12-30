@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "DevTools panel to explore the modules and fields of a Ragnos application."
+    "message": "DevTools panel for Ragnos applications: modules, fields, requests, permissions and SQL queries."
   },
   "htmlLang": {
     "message": "en"
@@ -112,5 +112,254 @@
   },
   "errorNetwork": {
     "message": "The request could not be completed. Check that the server is still running."
+  },
+  "tabModules": {
+    "message": "Modules"
+  },
+  "tabRequests": {
+    "message": "Requests"
+  },
+  "clearButton": {
+    "message": "Clear"
+  },
+  "onlyProblems": {
+    "message": "Only problems"
+  },
+  "includeData": {
+    "message": "Include data when copying"
+  },
+  "includeDataHint": {
+    "message": "Passwords, tokens and cookies are never copied"
+  },
+  "detailLabel": {
+    "message": "Request details"
+  },
+  "requestsEmpty": {
+    "message": "Use your application: every request will appear here. They are recorded while DevTools is open."
+  },
+  "requestsFound": {
+    "message": "Requests: $1. With problems: $2."
+  },
+  "rowCounts": {
+    "message": "$1 records"
+  },
+  "countOf": {
+    "message": "$1 of $2"
+  },
+  "permissions": {
+    "message": "Permissions"
+  },
+  "actOpen": {
+    "message": "Open"
+  },
+  "actList": {
+    "message": "List"
+  },
+  "actSearch": {
+    "message": "Search the list"
+  },
+  "actSave": {
+    "message": "Save"
+  },
+  "actForm": {
+    "message": "Open record"
+  },
+  "actNew": {
+    "message": "New record"
+  },
+  "actDelete": {
+    "message": "Delete"
+  },
+  "actLookup": {
+    "message": "Look up in a field"
+  },
+  "actHistory": {
+    "message": "History"
+  },
+  "actBulk": {
+    "message": "Bulk action"
+  },
+  "actImport": {
+    "message": "Import"
+  },
+  "actFilters": {
+    "message": "Saved filters"
+  },
+  "actReport": {
+    "message": "Report"
+  },
+  "actFile": {
+    "message": "File"
+  },
+  "probServer": {
+    "message": "The server failed (error $1)."
+  },
+  "probForbidden": {
+    "message": "No permission (403)."
+  },
+  "probExpired": {
+    "message": "The security (CSRF) token is missing or expired. Reload the page."
+  },
+  "probCancelled": {
+    "message": "The browser cancelled the request."
+  },
+  "probValidation": {
+    "message": "Not saved: some fields have errors."
+  },
+  "probRejected": {
+    "message": "The application rejected the request."
+  },
+  "probStatus": {
+    "message": "The server answered $1."
+  },
+  "request": {
+    "message": "Request"
+  },
+  "answer": {
+    "message": "Answer"
+  },
+  "group": {
+    "message": "User's group"
+  },
+  "noGroup": {
+    "message": "not signed in"
+  },
+  "none": {
+    "message": "none"
+  },
+  "sourceFile": {
+    "message": "Controller"
+  },
+  "table": {
+    "message": "Table"
+  },
+  "colModule": {
+    "message": "Module"
+  },
+  "where": {
+    "message": "Where"
+  },
+  "yourCode": {
+    "message": "In your code"
+  },
+  "whatHappened": {
+    "message": "What happened"
+  },
+  "access": {
+    "message": "Why can't I see it?"
+  },
+  "sent": {
+    "message": "Sent"
+  },
+  "emptyValue": {
+    "message": "(empty)"
+  },
+  "queries": {
+    "message": "SQL queries"
+  },
+  "noQueries": {
+    "message": "No queries of its own."
+  },
+  "internalQueries": {
+    "message": "$1 internal queries (table structure and user)"
+  },
+  "moreQueries": {
+    "message": "Showing $1 of $2 queries."
+  },
+  "failed": {
+    "message": "failed"
+  },
+  "loadingRecord": {
+    "message": "Reading the queries and permissions…"
+  },
+  "recordGone": {
+    "message": "The queries and permissions of this request are gone: they are kept for one hour, and only for the session that made it."
+  },
+  "helperMissing": {
+    "message": "To also see the SQL queries, permissions and filters, add the helper file to your project (it only works in development)."
+  },
+  "helperLink": {
+    "message": "How to add it"
+  },
+  "helperUrl": {
+    "message": "https://ragnos.build/docs/en/herramientas/devtools/#ayudante"
+  },
+  "accForbidden": {
+    "message": "The user ($1) cannot open this module."
+  },
+  "accDenied": {
+    "message": "It requires one of these groups: $1. checkUserInGroup() demands it, in $2"
+  },
+  "accGuard": {
+    "message": "The code limits access: $1, in $2"
+  },
+  "accGranted": {
+    "message": "Actions allowed to the user ($1): $2"
+  },
+  "accMissing": {
+    "message": "Not allowed: $1. They are set in setPermissions() or in the User groups matrix."
+  },
+  "accNoLimits": {
+    "message": "The module does not limit actions by group."
+  },
+  "accModuleOff": {
+    "message": "The module has these turned off for everyone: $1 (setCanInsert, setCanUpdate, setCanDelete)."
+  },
+  "accFilters": {
+    "message": "_filters() can hide records: $1. Check its condition in the WHERE of the queries."
+  },
+  "accSearch": {
+    "message": "A search is active: $1"
+  },
+  "accGridFilter": {
+    "message": "The list has active column filters."
+  },
+  "accMaster": {
+    "message": "Only the records of master $1 are shown"
+  },
+  "accCounts": {
+    "message": "Records found: $1."
+  },
+  "copyForAi": {
+    "message": "Copy for AI"
+  },
+  "copyForAiHint": {
+    "message": "Copies a summary of the request to paste into an assistant, with ? instead of the data"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Could not copy"
+  },
+  "aiTitle": {
+    "message": "Request of a Ragnos application: $1"
+  },
+  "aiIntro": {
+    "message": "Ragnos is a PHP framework built on CodeIgniter 4. Guide for assistants: $1"
+  },
+  "aiHidden": {
+    "message": "The data was replaced with ?."
+  },
+  "aiWithData": {
+    "message": "Includes application data. Passwords, tokens and cookies are hidden."
+  },
+  "fieldNone": {
+    "message": "Select a field of a Ragnos form in the Elements panel."
+  },
+  "rules": {
+    "message": "Rules"
+  },
+  "blocked": {
+    "message": "Locked on the page"
+  },
+  "lastError": {
+    "message": "Last error"
+  },
+  "declaredAt": {
+    "message": "Declared in"
+  },
+  "fieldNoRecord": {
+    "message": "The rules and the line of code come from the helper file. If you already added it, reload the page with DevTools open."
   }
 }

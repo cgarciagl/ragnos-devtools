@@ -6,22 +6,44 @@
     <link rel="stylesheet" href="panel.css">
   </head>
   <body>
-    <form id="explore-form">
-      <label for="base-url" data-i18n="baseUrlLabel"></label>
-      <input id="base-url" type="url" required spellcheck="false" autocomplete="off">
-      <button id="detect" type="button" data-i18n="detectButton" data-i18n-title="detectHint"></button>
-      <button id="explore" type="submit" class="primary" data-i18n="exploreButton"></button>
-    </form>
-    <p id="status" role="status"></p>
-    <div id="tools" hidden>
-      <label for="filter" data-i18n="filterLabel"></label>
-      <input id="filter" type="search" spellcheck="false" autocomplete="off">
-      <button id="check" type="button" data-i18n="checkButton" data-i18n-title="checkHint"></button>
-      <a id="docs" target="_blank" rel="noopener" data-i18n="docsLink"></a>
+    <div id="tabs" role="tablist" aria-label="Ragnos">
+      <button id="tab-modules" type="button" role="tab" aria-selected="true" aria-controls="view-modules" data-i18n="tabModules"></button>
+      <button id="tab-requests" type="button" role="tab" aria-selected="false" aria-controls="view-requests" tabindex="-1" data-i18n="tabRequests"></button>
     </div>
-    <div id="modules"></div>
+    <div id="view-modules" role="tabpanel" aria-labelledby="tab-modules">
+      <form id="explore-form">
+        <label for="base-url" data-i18n="baseUrlLabel"></label>
+        <input id="base-url" type="url" required spellcheck="false" autocomplete="off">
+        <button id="detect" type="button" data-i18n="detectButton" data-i18n-title="detectHint"></button>
+        <button id="explore" type="submit" class="primary" data-i18n="exploreButton"></button>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="tools" class="tools" hidden>
+        <label for="filter" data-i18n="filterLabel"></label>
+        <input id="filter" type="search" spellcheck="false" autocomplete="off">
+        <button id="check" type="button" data-i18n="checkButton" data-i18n-title="checkHint"></button>
+        <a id="docs" target="_blank" rel="noopener" data-i18n="docsLink"></a>
+      </div>
+      <div id="modules"></div>
+    </div>
+    <div id="view-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+      <div class="tools">
+        <button id="clear" type="button" data-i18n="clearButton"></button>
+        <label><input id="only-problems" type="checkbox"> <span data-i18n="onlyProblems"></span></label>
+        <label data-i18n-title="includeDataHint"><input id="include-data" type="checkbox"> <span data-i18n="includeData"></span></label>
+      </div>
+      <p id="requests-status" role="status"></p>
+      <div id="split">
+        <ul id="requests"></ul>
+        <section id="detail" data-i18n-label="detailLabel" hidden></section>
+      </div>
+    </div>
+    <script src="ui.js"></script>
     <script src="page.js"></script>
     <script src="spec.js"></script>
+    <script src="requests.js"></script>
+    <script src="report.js"></script>
     <script src="panel.js"></script>
+    <script src="inspector.js"></script>
   </body>
 </html>

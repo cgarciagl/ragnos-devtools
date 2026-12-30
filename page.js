@@ -2,6 +2,8 @@
 // la propia página (inspectedWindow.eval), así que usan su sesión y la extensión
 // no necesita permisos sobre ningún sitio.
 const STORE = "__ragnosDevtools";
+// Con esta cabecera el panel reconoce sus propias consultas y no las lista.
+const EXTENSION_HEADER = "x-ragnos-devtools-panel";
 const TIMEOUT_MS = 10000;
 const POLL_MS = 100;
 let nextRequestId = 0;
@@ -52,7 +54,7 @@ async function pageFetch(url, { body = false } = {}) {
     const store = window.${STORE} ??= {};
     fetch(${JSON.stringify(url)}, {
       credentials: "same-origin",
-      headers: { Accept: "text/html, application/json;q=0.9, */*;q=0.8" },
+      headers: { Accept: "text/html, application/json;q=0.9, */*;q=0.8", "${EXTENSION_HEADER}": "1" },
       signal: AbortSignal.timeout(${TIMEOUT_MS}),
     }).then(async (response) => {
       const text = ${body} ? await response.text() : (response.body?.cancel(), "");
@@ -74,4 +76,23 @@ async function pageFetch(url, { body = false } = {}) {
     if (answer) return answer;
   }
   return { error: "TimeoutError" };
+}
+
+// Lo que anotó el archivo ayudante sobre una petición, o null si ya no está.
+async function readRecord(entry) {
+  if (!entry.recordId) return null;
+  if (entry.record) return entry.record;
+  const url = `${entry.origin}${entry.path}?ragnos_devtools=${entry.recordId}`;
+  // La anotación se escribe al terminar la petición: puede tardar un instante.
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const answer = await pageFetch(url, { body: true }).catch(() => ({ error: "eval" }));
+    try {
+      entry.record = JSON.parse(answer.text).ragnosDevtools;
+    } catch {
+      // La página navegó o respondió otra cosa.
+    }
+    if (entry.record) return entry.record;
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  }
+  return null;
 }
