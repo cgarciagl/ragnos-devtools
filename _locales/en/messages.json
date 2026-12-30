@@ -306,7 +306,7 @@
     "message": "The module does not limit actions by group."
   },
   "accModuleOff": {
-    "message": "The module has these turned off for everyone: $1 (setCanInsert, setCanUpdate, setCanDelete)."
+    "message": "The controller turns these off for this user: $1 (setCanInsert, setCanUpdate, setCanDelete)."
   },
   "accFilters": {
     "message": "_filters() can hide records: $1. Check its condition in the WHERE of the queries."

@@ -129,6 +129,15 @@ function queryList(queries) {
   return list;
 }
 
+// "/x/%E0" no se puede decodificar: se muestra tal como llegó.
+function readablePath(path) {
+  try {
+    return decodeURI(path);
+  } catch {
+    return path;
+  }
+}
+
 function drawDetail(entry, record, loading) {
   const { basePath } = store;
   const { problem } = entry;
@@ -147,7 +156,7 @@ function drawDetail(entry, record, loading) {
   head.append(el("h2", moduleTitle(entry, record, basePath)), copy, copied);
 
   const parts = [head, facts([
-    [t("request"), el("code", `${entry.method} ${decodeURI(entry.path)}`)],
+    [t("request"), el("code", `${entry.method} ${readablePath(entry.path)}`)],
     [t("answer"), `${entry.status || "–"} · ${entry.ms} ms`],
     [t("group"), record?.group],
     [t("sourceFile"), record?.file && el("code", record.file)],

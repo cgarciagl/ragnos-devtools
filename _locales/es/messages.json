@@ -306,7 +306,7 @@
     "message": "El módulo no limita acciones por grupo."
   },
   "accModuleOff": {
-    "message": "El módulo tiene desactivado para todos: $1 (setCanInsert, setCanUpdate, setCanDelete)."
+    "message": "El controlador desactiva para este usuario: $1 (setCanInsert, setCanUpdate, setCanDelete)."
   },
   "accFilters": {
     "message": "_filters() puede ocultar registros: $1. Revisa su condición en el WHERE de las consultas."

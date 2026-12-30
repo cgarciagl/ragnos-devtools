@@ -26,7 +26,7 @@ const ACTIONS = {
 const SECRET_NAME = /pass|pword|pwd|contrase|senha|secret|token|csrf|otp|recovery|backup_code|api_?key|private_?key|cookie|session|authorization/i;
 // Contraseñas cifradas, tokens JWT y claves largas, se llamen como se llamen.
 const SECRET_VALUE = /\$(?:2[aby]|argon2\w*)\$|\beyJ[\w-]{10,}\.|\b[A-Fa-f0-9]{32,}\b|\bBearer\s/;
-const SECRET_PATH = /(?:^|\/)(?:login|logout|register|auth|magic-link|perfil|profile|password)(?:\/|$)/i;
+const SECRET_PATH = /(?:^|\/)(?:login|logout|register|auth|magic-link|perfil|profile|password|verificar|verify|two-factor|2fa)(?:\/|$)/i;
 // Lo que DataTables manda siempre y no ayuda a entender la petición.
 const NOISE = /^(?:columns\[|draw$|_$|search\[regex\]$|search\[fixed\])/;
 
@@ -152,6 +152,7 @@ function readAnswer(entry, body) {
     } else if (body) {
       const page = new DOMParser().parseFromString(body, "text/html");
       const clean = (node) => node?.textContent.replace(/\s+/g, " ").trim().slice(0, 600);
+      page.querySelector("h1 ~ p a[rel=noreferrer]")?.remove(); // el enlace "search →" de CodeIgniter
       problem.message = [clean(page.querySelector("h1")), clean(page.querySelector("h1 ~ p"))].filter(Boolean).join(": ");
       problem.message = shortenPaths(problem.message);
     }

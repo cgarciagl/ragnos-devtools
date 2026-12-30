@@ -60,13 +60,20 @@ function accessNotes(entry, record, show = String) {
   return notes;
 }
 
+// Un dato con ``` cerraría el bloque y lo que sigue se leería como instrucciones.
+function fenced(language, text) {
+  const longest = Math.max(2, ...(text.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = "`".repeat(longest + 1);
+  return [`${fence}${language}`, text, fence];
+}
+
 // Quita textos, números y comentarios; deja los nombres entre comillas.
 function maskSql(sql, backslashEscapes) {
   const escaped = String.raw`(?:[^'\\]|\\[\s\S]|'')*(?:'|$)`;
   const strings = backslashEscapes
     ? String.raw`#[^\r\n]*|'${escaped}|"(?:[^"\\]|\\[\s\S]|"")*(?:"|$)|(?<name>${"`[^`]*`"})`
-    : String.raw`\b[eE]'${escaped}|'(?:[^']|'')*(?:'|$)|(?<name>"[^"]*"|${"`[^`]*`"})`;
-  const pattern = new RegExp(String.raw`/\*[\s\S]*?(?:\*/|$)|--[^\r\n]*|${strings}|(?<![\w.$])\d+(?:\.\d+)?(?!\w)`, "g");
+    : String.raw`\$(?<tag>\w*)\$[\s\S]*?(?:\$\k<tag>\$|$)|\b[eE]'${escaped}|'(?:[^']|'')*(?:'|$)|(?<name>"[^"]*"|${"`[^`]*`"})`;
+  const pattern = new RegExp(String.raw`/\*[\s\S]*?(?:\*/|$)|--[^\r\n]*|${strings}|(?<![\w.$])(?:0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?!\w)`, "g");
   return sql.replace(pattern, (match, ...rest) => (rest.at(-1).name ? match : "?"));
 }
 
@@ -86,27 +93,32 @@ function maskText(text, entry) {
   return result;
 }
 
-// Los segmentos después de la acción son claves de registros.
-function maskPath(entry, basePath) {
+// Los segmentos después de la acción (o del método que atendió la petición) son
+// claves de registros; en una ruta propia, también lo que parece una clave.
+function maskPath(entry, basePath, record = null) {
   const { call } = locate(entry, basePath);
   const parts = entry.path.split("/");
-  const index = call ? parts.indexOf(call) : parts.length;
+  const method = record?.method?.toLowerCase();
+  const found = call ? parts.indexOf(call) : parts.findIndex((part) => part !== "" && part.toLowerCase() === method);
+  const index = found < 0 ? parts.length : found;
   return parts.map((part, i) => {
     if (i > index && part !== "" && part !== "new") return "{id}";
-    return /\d{2,}|%|@|^\d+$/.test(part) ? "{id}" : part;
+    return /\d{2,}|%|@|^\d+$|^.{25,}$/.test(part) ? "{id}" : part;
   }).join("/");
 }
 
 function aiReport(entry, record, { basePath, includeData }) {
   const show = (value) => (includeData ? String(value) : "?");
   const text = (value) => (includeData ? value : maskText(value, entry));
-  const { module } = locate(entry, basePath);
-  const lines = [`# ${t("aiTitle", moduleTitle(entry, null, basePath))}`, "", t("aiIntro", GUIDE_URL), ""];
+  // El título y el módulo salen de la ruta ya sin claves.
+  const inApp = basePath && entry.path.startsWith(`${basePath}/`) ? entry.path.slice(basePath.length) : entry.path;
+  const safe = { ...entry, path: maskPath({ ...entry, path: inApp }, "", record) };
+  const lines = [`# ${t("aiTitle", moduleTitle(safe, null, ""))}`, "", t("aiIntro", GUIDE_URL), ""];
   const fact = (name, value) => value && lines.push(`- ${name}: ${value}`);
   const section = (key) => lines.push("", `## ${t(key)}`, "");
 
-  fact(t("colModule"), `\`${record?.controller ?? maskPath({ ...entry, path: `/${module}` }, "").slice(1)}\``);
-  fact(t("request"), `\`${entry.method} ${maskPath(entry, basePath)}\``);
+  fact(t("colModule"), `\`${record?.controller ?? locate(safe, "").module}\``);
+  fact(t("request"), `\`${entry.method} ${maskPath(entry, basePath, record)}\``);
   fact(t("answer"), `${entry.status} · ${entry.ms} ms`);
   fact(t("sourceFile"), record?.file && `\`${record.file}\``);
   fact(t("table"), record?.dataset?.table && `\`${record.dataset.table}\``);
@@ -122,7 +134,7 @@ function aiReport(entry, record, { basePath, includeData }) {
     if (problem.trace?.length) {
       const first = problem.trace.slice(0, 8);
       if (problem.from && !first.includes(problem.from)) first.push(problem.from);
-      lines.push("", "```text", ...first, "```");
+      lines.push("", ...fenced("text", first.join("\n")));
     }
   }
 
@@ -148,7 +160,7 @@ function aiReport(entry, record, { basePath, includeData }) {
     for (const query of queries) {
       const sql = includeData ? query.sql : maskSql(query.sql, record.backslashEscapes);
       lines.push(`${query.ms} ms${query.failed ? ` · ${t("failed")}` : ""}${query.at ? ` · \`${query.at}\`` : ""}`,
-        "", "```sql", sql, "```", "");
+        "", ...fenced("sql", sql), "");
     }
   }
   lines.push("", includeData ? t("aiWithData") : t("aiHidden"));

@@ -68,6 +68,12 @@ final class RagnosDevtools
         if (! empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
             array_push($addresses, ...explode(',', (string) $_SERVER['HTTP_X_FORWARDED_FOR']));
         }
+        // Otros nombres con los que un proxy o un túnel dice quién llama.
+        foreach (['HTTP_X_REAL_IP', 'HTTP_X_CLIENT_IP', 'HTTP_TRUE_CLIENT_IP', 'HTTP_CLIENT_IP'] as $header) {
+            if (! empty($_SERVER[$header])) {
+                $addresses[] = $_SERVER[$header];
+            }
+        }
         foreach ($addresses as $ip) {
             $ip = trim((string) $ip);
             if (filter_var($ip, FILTER_VALIDATE_IP) === false
@@ -196,7 +202,7 @@ final class RagnosDevtools
     private function clean(string $dir): void
     {
         $files = [];
-        foreach (glob($dir . '*.{json,tmp}', GLOB_BRACE) ?: [] as $file) {
+        foreach (glob($dir . '*') ?: [] as $file) {
             $files[$file] = (int) @filemtime($file);
         }
         arsort($files);
@@ -228,7 +234,7 @@ final class RagnosDevtools
         if ($controller !== null && class_exists($controller, false)) {
             $class        = new ReflectionClass($controller);
             $data['file'] = self::relative((string) $class->getFileName());
-            $lines        = $this->readSource($class);
+            $lines        = $this->readSource($class, (string) service('router')->methodName());
             $data['guards'] = $lines['guards'];
         }
 
@@ -302,7 +308,7 @@ final class RagnosDevtools
     }
 
     /** Busca en el código dónde se declara cada campo y qué limita el acceso. */
-    private function readSource(ReflectionClass $class): array
+    private function readSource(ReflectionClass $class, string $method): array
     {
         $fields = $guards = [];
         for (; $class && str_starts_with((string) $class->getFileName(), APPPATH); $class = $class->getParentClass()) {
@@ -311,7 +317,14 @@ final class RagnosDevtools
                 PhpToken::tokenize((string) file_get_contents((string) $class->getFileName())),
                 static fn (PhpToken $token): bool => ! $token->isIgnorable(),
             ));
+            $public = $applies = true;
             foreach ($tokens as $i => $token) {
+                if ($token->is([T_PUBLIC, T_PROTECTED, T_PRIVATE])) {
+                    $public = $token->is(T_PUBLIC);
+                } elseif ($token->is(T_FUNCTION) && ($tokens[$i + 1] ?? $token)->is(T_STRING)) {
+                    // Lo que exige otra página del módulo no limita a esta.
+                    $applies = ! $public || in_array(strtolower($tokens[$i + 1]->text), ['__construct', strtolower($method)], true);
+                }
                 if (! $token->is(T_STRING) || ($tokens[$i + 1]->text ?? '') !== '(' || ! ($tokens[$i - 1] ?? $token)->is(T_OBJECT_OPERATOR)) {
                     continue;
                 }
@@ -319,7 +332,7 @@ final class RagnosDevtools
                 if (in_array($token->text, ['addField', 'addSearch'], true) && $argument?->is(T_CONSTANT_ENCAPSED_STRING)) {
                     // addSearch() suele venir después de addField(): vale la primera.
                     $fields[trim($argument->text, '\'"')] ??= $file . ':' . $token->line;
-                } elseif (in_array($token->text, ['checkUserInGroup', 'setPermissions'], true)) {
+                } elseif ($applies && in_array($token->text, ['checkUserInGroup', 'setPermissions'], true)) {
                     $guards[] = ['call' => $this->callText($tokens, $i), 'at' => $file . ':' . $token->line];
                 }
             }
@@ -378,8 +391,8 @@ final class RagnosDevtools
         return '~/\*.*?(?:\*/|$)|--[^\r\n]*'
             . ($isMySQL
                 ? '|\#[^\r\n]*|\'' . $escaped . '|"(?:[^"\\\\]++|\\\\.|"")*+(?:"|$)'
-                : '|\b[eE]\'' . $escaped . '|\'(?:[^\']++|\'\')*+(?:\'|$)')
-            . '|(?<name>`[^`]*+`' . ($isMySQL ? '' : '|"[^"]*+"') . ')|(?<![\w.$])\d++(?:\.\d++)?(?!\w)~s';
+                : '|\$(?<tag>\w*)\$.*?(?:\$\k<tag>\$|$)|\b[eE]\'' . $escaped . '|\'(?:[^\']++|\'\')*+(?:\'|$)')
+            . '|(?<name>`[^`]*+`' . ($isMySQL ? '' : '|"[^"]*+"') . ')|(?<![\w.$])(?:0[xX][0-9a-fA-F]++|\d++(?:\.\d++)?(?:[eE][+-]?\d++)?)(?!\w)~s';
     }
 
     /** Solo MySQL y MariaDB usan la barra invertida para escapar dentro de un texto. */
