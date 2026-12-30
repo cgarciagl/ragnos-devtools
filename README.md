@@ -32,6 +32,10 @@ Solo aparecen los controladores registrados en `$Ragnos_openapi_controllers` (`a
 
 Español, inglés y portugués, según el idioma de Chrome (inglés en los demás). Los textos están en `_locales/<idioma>/messages.json`; para agregar un idioma, copia una carpeta y tradúcela.
 
+### Licencia
+
+[MIT](LICENSE).
+
 ## English
 
 Chrome extension (Manifest V3) that adds a **Ragnos** panel to DevTools for exploring [Ragnos](https://github.com/cgarciagl/Ragnos) applications: their modules, the fields of each one and which pages your user can open.
@@ -59,3 +63,7 @@ Only the controllers registered in `$Ragnos_openapi_controllers` (`app/Config/Ra
 ### Languages
 
 Spanish, English and Portuguese, following Chrome's language (English for the rest). The texts are in `_locales/<language>/messages.json`; to add a language, copy a folder and translate it.
+
+### License
+
+[MIT](LICENSE).
