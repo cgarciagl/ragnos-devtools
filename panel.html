@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Ragnos</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; padding: 12px; font: 13px/1.5 system-ui, sans-serif; }
+      form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      input { flex: 1 1 240px; padding: 5px 8px; font: inherit; }
+      button { padding: 5px 12px; font: inherit; }
+      #status { margin: 12px 0; }
+      details { margin-bottom: 8px; border: 1px solid #8886; border-radius: 4px; }
+      summary { padding: 6px 10px; cursor: pointer; overflow-wrap: anywhere; }
+      pre {
+        margin: 0; padding: 10px; max-height: 360px; overflow: auto;
+        border-top: 1px solid #8886; white-space: pre-wrap; overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="probe-form">
+      <label for="base-url">URL base</label>
+      <input id="base-url" type="url" value="http://localhost:8080" required spellcheck="false">
+      <button id="probe" type="submit">Probar rutas</button>
+    </form>
+    <p id="status" role="status">Listo.</p>
+    <div id="results"></div>
+    <script src="panel.js"></script>
+  </body>
+</html>
