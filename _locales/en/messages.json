@@ -251,6 +251,9 @@
   "sent": {
     "message": "Sent"
   },
+  "oldValues": {
+    "message": "Previous values of the record ($1)"
+  },
   "emptyValue": {
     "message": "(empty)"
   },
@@ -319,6 +322,39 @@
   },
   "accCounts": {
     "message": "Records found: $1."
+  },
+  "pyroSend": {
+    "message": "Send to PyroStudio"
+  },
+  "pyroSendHint": {
+    "message": "Opens the query in a PyroStudio tab, without running it"
+  },
+  "pyroSending": {
+    "message": "Sending… If PyroStudio is closed, it can take half a minute."
+  },
+  "pyroHidden": {
+    "message": "Not sent to PyroStudio: it has hidden values."
+  },
+  "pyroCut": {
+    "message": "Not sent to PyroStudio: the query is cut short."
+  },
+  "pyroNotOpened": {
+    "message": "PyroStudio took too long to open. Open it and send the query again."
+  },
+  "pyroTooLarge": {
+    "message": "The query is too large to send to PyroStudio."
+  },
+  "pyroFailed": {
+    "message": "PyroStudio could not receive the query. Copy it and paste it into PyroStudio."
+  },
+  "pyroNotFound": {
+    "message": "Open PyroStudio and turn on Settings > SQL Editor > Receive queries from the browser. PyroStudio 2.0 or later is required."
+  },
+  "pyroForbidden": {
+    "message": "PyroStudio does not authorize this extension yet. Update PyroStudio."
+  },
+  "pyroEmpty": {
+    "message": "The query is empty."
   },
   "copyForAi": {
     "message": "Copy for AI"

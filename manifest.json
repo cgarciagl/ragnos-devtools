@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Ragnos DevTools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "__MSG_extDescription__",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvfag9Y6p6Fu0Nsia6KdY6VWh0R+fL/mOVO/4ulMC5enoDyh/xsX/s+5qXP8ckw4sosEV0LQ2dJeFs9ymsPmZlDYpe+jd9TmJDIMqgS6hKt4C9TQ3ljW0tfO6zhognP5k07ZzZalbHrtjxCWZ6tNHLREamWw6bgP9dJL526NVPkadzRt7BHZnj/3Ix6/YtLZJ+gagCIYrW7i260r/jTO3cmCNZKGe5Jm3wkq/nRE1DgSdEmLIpJmj3nCH0Ner8aYgSJJvXCZ/nbknBxQ2Mll2C40ph/dEolU9dabNoiQxu2gbYDYwqV+UsdhtDcF0ATNzU06pQiFBc+9YWzv4gwqK9wIDAQAB",
+  "minimum_chrome_version": "120",
   "default_locale": "en",
   "homepage_url": "https://github.com/cgarciagl/ragnos-devtools",
   "icons": {
@@ -11,5 +13,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "permissions": ["nativeMessaging"],
+  "background": { "service_worker": "background.js" },
   "devtools_page": "devtools.html"
 }

@@ -1,24 +1,2 @@
-# Dependencias / Dependencies
-node_modules/
-
-# Empaquetado / Packaging
-dist/
-build/
-*.zip
-*.crx
 *.pem
-
-# Entorno y logs / Environment and logs
-.env
-.env.*
-*.log
-
-# Editores / Editors
-.vscode/
-.idea/
-*.swp
-
-# SO / OS
-.DS_Store
-Thumbs.db
-desktop.ini
+*.crx

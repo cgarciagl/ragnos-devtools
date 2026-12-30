@@ -251,6 +251,9 @@
   "sent": {
     "message": "Enviado"
   },
+  "oldValues": {
+    "message": "Valores anteriores do registro ($1)"
+  },
   "emptyValue": {
     "message": "(vazio)"
   },
@@ -319,6 +322,39 @@
   },
   "accCounts": {
     "message": "Registros encontrados: $1."
+  },
+  "pyroSend": {
+    "message": "Enviar ao PyroStudio"
+  },
+  "pyroSendHint": {
+    "message": "Abre a consulta em uma aba do PyroStudio, sem executá-la"
+  },
+  "pyroSending": {
+    "message": "Enviando… Se o PyroStudio estiver fechado, pode levar meio minuto."
+  },
+  "pyroHidden": {
+    "message": "Não é enviada ao PyroStudio: tem valores ocultos."
+  },
+  "pyroCut": {
+    "message": "Não é enviada ao PyroStudio: a consulta está cortada."
+  },
+  "pyroNotOpened": {
+    "message": "O PyroStudio demorou demais para abrir. Abra-o e envie a consulta de novo."
+  },
+  "pyroTooLarge": {
+    "message": "A consulta é grande demais para enviar ao PyroStudio."
+  },
+  "pyroFailed": {
+    "message": "O PyroStudio não pôde receber a consulta. Copie-a e cole-a no PyroStudio."
+  },
+  "pyroNotFound": {
+    "message": "Abra o PyroStudio e ative Settings > SQL Editor > Receive queries from the browser. É necessário o PyroStudio 2.0 ou posterior."
+  },
+  "pyroForbidden": {
+    "message": "O PyroStudio ainda não autoriza esta extensão. Atualize o PyroStudio."
+  },
+  "pyroEmpty": {
+    "message": "A consulta está vazia."
   },
   "copyForAi": {
     "message": "Copiar para a IA"

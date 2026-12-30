@@ -100,7 +100,7 @@ final class RagnosDevtools
     private static function answer(string $id): never
     {
         $file   = preg_match('/^[a-f0-9]{32}$/D', $id) ? self::directory() . $id . '.json' : '';
-        $record = $file !== '' && is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+        $record = $file !== '' && is_file($file) && filemtime($file) >= time() - self::MAX_AGE ? json_decode((string) file_get_contents($file), true) : null;
         $owner  = self::owner(self::sessionCookie());
 
         header('Content-Type: application/json; charset=UTF-8');

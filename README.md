@@ -6,7 +6,7 @@
 
 ## Español
 
-Extensión de Chrome (Manifest V3) que agrega un panel **Ragnos** a DevTools para explorar aplicaciones [Ragnos](https://github.com/cgarciagl/Ragnos): sus módulos y campos, y cada petición que hace la página: qué se envió, qué falló, qué permisos se aplicaron y qué consultas SQL se ejecutaron.
+Extensión de Chrome y Edge (Manifest V3) que agrega un panel **Ragnos** a DevTools para explorar aplicaciones [Ragnos](https://github.com/cgarciagl/Ragnos): sus módulos y campos, y cada petición que hace la página: qué se envió, qué falló, qué permisos se aplicaron y qué consultas SQL se ejecutaron.
 
 ### Instalación
 
@@ -14,6 +14,8 @@ Extensión de Chrome (Manifest V3) que agrega un panel **Ragnos** a DevTools par
 2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige la carpeta `ragnos-devtools`.
 4. Abre tu aplicación, pulsa F12 y elige la pestaña **Ragnos**. Si DevTools ya estaba abierto, ciérralo y ábrelo de nuevo.
+
+Si tenías una versión anterior a la 0.4.0, quítala antes de cargar esta: su identificador cambió. En Edge los pasos son los mismos, desde `edge://extensions`.
 
 ### Pestaña Módulos
 
@@ -29,7 +31,7 @@ Usa tu aplicación con DevTools abierto y verás cada petición con su nombre en
 
 - **Qué pasó**: los campos que no pasaron la validación, o el error 500 con su mensaje y la línea.
 - **¿Por qué no lo veo?**: el grupo del usuario, lo que `setPermissions()` y `checkUserInGroup()` le permiten, y si `_filters()` o una búsqueda ocultan registros.
-- **Consultas SQL**: las que hizo Ragnos, con su tiempo.
+- **Consultas SQL**: las que hizo Ragnos, con su tiempo. **Enviar a PyroStudio** abre una en [PyroStudio](https://github.com/cgarciagl/PyroStudio) 2.0 o posterior, sin ejecutarla; actívalo en **Configuración > Editor SQL > Recibir consultas del navegador**.
 - **Copiar para la IA**: un resumen para pegar en un asistente, con `?` en lugar de los datos. Contraseñas, tokens y cookies nunca se copian, aunque marques **Incluir datos al copiar**.
 
 En el panel **Elementos**, la ficha **Ragnos** muestra el campo elegido: tipo, reglas, último error y la línea donde se declara.
@@ -48,9 +50,9 @@ No hace nada en producción, en la consola ni para visitantes de internet. Cada 
 
 ### Permisos y privacidad
 
-- No pide permiso sobre ningún sitio: las consultas las hace la propia página, con la sesión que ya tienes en ella.
+- El único permiso es `nativeMessaging`, para **Enviar a PyroStudio**. No pide acceso a ningún sitio: las consultas las hace la propia página, con la sesión que ya tienes en ella.
 - La pestaña **Peticiones** lee lo que DevTools ya registró. La extensión solo consulta por su cuenta al pulsar un botón o al abrir el detalle de una petición o de un campo, y siempre para leer.
-- Todo queda en la memoria de DevTools y se pierde al cerrarlo. No envía datos a terceros.
+- Todo queda en la memoria de DevTools y se pierde al cerrarlo. No envía datos a terceros. [Política de privacidad](https://ragnos.build/docs/herramientas/devtools-privacidad/).
 
 ### Idiomas
 
@@ -62,7 +64,7 @@ Español, inglés y portugués, según el idioma de Chrome (inglés en los demá
 
 ## English
 
-Chrome extension (Manifest V3) that adds a **Ragnos** panel to DevTools for exploring [Ragnos](https://github.com/cgarciagl/Ragnos) applications: their modules and fields, and every request the page makes: what was sent, what failed, which permissions applied and which SQL queries ran.
+Chrome and Edge extension (Manifest V3) that adds a **Ragnos** panel to DevTools for exploring [Ragnos](https://github.com/cgarciagl/Ragnos) applications: their modules and fields, and every request the page makes: what was sent, what failed, which permissions applied and which SQL queries ran.
 
 ### Installation
 
@@ -70,6 +72,8 @@ Chrome extension (Manifest V3) that adds a **Ragnos** panel to DevTools for expl
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `ragnos-devtools` folder.
 4. Open your application, press F12 and choose the **Ragnos** tab. If DevTools was already open, close and reopen it.
+
+If you had a version earlier than 0.4.0, remove it before loading this one: its identifier changed. In Edge the steps are the same, from `edge://extensions`.
 
 ### Modules tab
 
@@ -85,7 +89,7 @@ Use your application with DevTools open and you will see every request with its 
 
 - **What happened**: the fields that failed validation, or the 500 error with its message and line.
 - **Why can't I see it?**: the user's group, what `setPermissions()` and `checkUserInGroup()` allow, and whether `_filters()` or a search hides records.
-- **SQL queries**: the ones Ragnos ran, with their time.
+- **SQL queries**: the ones Ragnos ran, with their time. **Send to PyroStudio** opens one in [PyroStudio](https://github.com/cgarciagl/PyroStudio) 2.0 or later, without running it; turn it on in **Settings > SQL Editor > Receive queries from the browser**.
 - **Copy for AI**: a summary to paste into an assistant, with `?` instead of the data. Passwords, tokens and cookies are never copied, even if you check **Include data when copying**.
 
 In the **Elements** panel, the **Ragnos** sidebar shows the selected field: type, rules, last error and the line where it is declared.
@@ -104,9 +108,9 @@ It does nothing in production, on the command line or for visitors from the inte
 
 ### Permissions and privacy
 
-- It asks for no permission on any site: the requests are made by the page itself, with the session you already have there.
+- The only permission is `nativeMessaging`, for **Send to PyroStudio**. It asks for no access to any site: the requests are made by the page itself, with the session you already have there.
 - The **Requests** tab reads what DevTools already recorded. The extension only sends requests of its own when you click a button or open the details of a request or field, and always to read.
-- Everything stays in DevTools' memory and is lost when you close it. It sends no data to third parties.
+- Everything stays in DevTools' memory and is lost when you close it. It sends no data to third parties. [Privacy policy](https://ragnos.build/docs/en/herramientas/devtools-privacidad/).
 
 ### Languages
 

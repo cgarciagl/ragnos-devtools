@@ -72,20 +72,58 @@ function part(key, ...content) {
   return block;
 }
 
+// Ragnos manda también los valores que tenía el registro: van plegados.
+function sentPart(sent) {
+  const list = (items) => facts(items.map((item) => [item.name, item.value || t("emptyValue")]));
+  const isOld = (item) => item.name.startsWith("Ragnos_value_ant_");
+  const old = sent.filter(isOld);
+  const block = part("sent", list(sent.filter((item) => !isOld(item))));
+  if (old.length) {
+    const more = el("details");
+    more.append(el("summary", t("oldValues", old.length)), list(old));
+    block.append(more);
+  }
+  return block;
+}
+
 function bullets(items) {
   const list = el("ul");
   list.append(...items.map((item) => el("li", item)));
   return list;
 }
 
+// Botón que abre la consulta en una pestaña de PyroStudio. Allí no se ejecuta sola.
+function pyroButton(query) {
+  // Una consulta recortada o con "?" ya no es la original: no se envía.
+  if (query.hidden || query.cut) return [el("span", t(query.cut ? "pyroCut" : "pyroHidden"), "muted")];
+  const button = el("button", t("pyroSend"), "small");
+  button.type = "button";
+  button.title = t("pyroSendHint");
+  const notice = el("span");
+  notice.setAttribute("role", "status");
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    notice.className = "muted";
+    notice.textContent = t("pyroSending");
+    const key = await chrome.runtime.sendMessage({ type: "pyrostudio", sql: query.sql }).catch(() => "pyroFailed");
+    // Si la recibió, su ventana pasa al frente: no hace falta avisar.
+    notice.className = "bad";
+    notice.textContent = key === "" ? "" : t(key ?? "pyroFailed");
+    button.disabled = false;
+  });
+  return [button, notice];
+}
+
 function queryList(queries) {
   const list = el("ol", undefined, "queries");
   for (const query of queries) {
-    const item = el("li");
-    item.append(
+    const head = el("div", undefined, "tools");
+    head.append(
       el("span", [`${query.ms} ms`, query.at, query.failed && t("failed")].filter(Boolean).join(" · "), query.failed ? "bad" : "muted"),
-      el("pre", query.sql),
+      ...pyroButton(query),
     );
+    const item = el("li");
+    item.append(head, el("pre", query.sql));
     list.append(item);
   }
   return list;
@@ -125,7 +163,7 @@ function drawDetail(entry, record, loading) {
   }
   const notes = accessNotes(entry, record);
   if (notes.length) parts.push(part(accessTitle(entry), bullets(notes)));
-  if (entry.sent.length) parts.push(part("sent", facts(entry.sent.map((item) => [item.name, item.value || t("emptyValue")]))));
+  if (entry.sent.length) parts.push(sentPart(entry.sent));
 
   if (record) {
     const own = record.queries.filter((query) => !isInternal(query, record));

@@ -38,6 +38,8 @@ h3 { margin: 16px 0 4px; font-size: 13px; }
 dl { display: grid; grid-template-columns: minmax(80px, max-content) 1fr; gap: 3px 12px; margin: 8px 0; }
 dt { max-width: 220px; opacity: .75; overflow-wrap: anywhere; }
 dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+details dl { padding: 0 10px; }
 .part > ul, .queries { margin: 4px 0; padding-left: 20px; }
 .part > p { margin: 4px 0; }
 pre { margin: 4px 0 8px; padding: 6px 8px; background: var(--soft); border-radius: 4px; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+button.small { padding: 1px 8px; font-size: 12px; }
