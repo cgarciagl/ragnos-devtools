@@ -10,12 +10,12 @@ Extensión de Chrome y Edge (Manifest V3) que agrega un panel **Ragnos** a DevTo
 
 ### Instalación
 
-1. Clona el repositorio: `git clone https://github.com/cgarciagl/ragnos-devtools.git` (o **Code → Download ZIP** y descomprímelo).
-2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
-3. Pulsa **Cargar descomprimida** y elige la carpeta `ragnos-devtools`.
-4. Abre tu aplicación, pulsa F12 y elige la pestaña **Ragnos**. Si DevTools ya estaba abierto, ciérralo y ábrelo de nuevo.
+1. Abre [Ragnos DevTools en la Chrome Web Store](https://chromewebstore.google.com/detail/ragnos-devtools/ddngcmnjkbaoioajkidjdbkgcafnliga) y pulsa **Añadir a Chrome**.
+2. Abre tu aplicación, pulsa F12 y elige la pestaña **Ragnos**. Si DevTools ya estaba abierto, ciérralo y ábrelo de nuevo.
 
-Si tenías una versión anterior a la 0.4.0, quítala antes de cargar esta: su identificador cambió. En Edge los pasos son los mismos, desde `edge://extensions`.
+En Edge se instala desde esa misma página: pulsa antes **Permitir extensiones de otras tiendas** en el aviso que muestra el navegador.
+
+Para trabajar en el código de la extensión, clona este repositorio, activa el **Modo de desarrollador** en `chrome://extensions` y usa **Cargar descomprimida**. Quita antes la de la tienda, o usa otro perfil: las dos copias tienen el mismo identificador.
 
 ### Pestaña Módulos
 
@@ -68,12 +68,12 @@ Chrome and Edge extension (Manifest V3) that adds a **Ragnos** panel to DevTools
 
 ### Installation
 
-1. Clone the repository: `git clone https://github.com/cgarciagl/ragnos-devtools.git` (or **Code → Download ZIP** and unzip it).
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `ragnos-devtools` folder.
-4. Open your application, press F12 and choose the **Ragnos** tab. If DevTools was already open, close and reopen it.
+1. Open [Ragnos DevTools in the Chrome Web Store](https://chromewebstore.google.com/detail/ragnos-devtools/ddngcmnjkbaoioajkidjdbkgcafnliga) and click **Add to Chrome**.
+2. Open your application, press F12 and choose the **Ragnos** tab. If DevTools was already open, close and reopen it.
 
-If you had a version earlier than 0.4.0, remove it before loading this one: its identifier changed. In Edge the steps are the same, from `edge://extensions`.
+In Edge you install it from that same page: first click **Allow extensions from other stores** in the notice the browser shows.
+
+To work on the extension's code, clone this repository, turn on **Developer mode** in `chrome://extensions` and use **Load unpacked**. Remove the store copy first, or use another profile: both copies have the same identifier.
 
 ### Modules tab
 

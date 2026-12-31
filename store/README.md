@@ -22,8 +22,9 @@ Como comparten el ID, no se pueden tener en el mismo perfil de Chrome la copia d
 2. **Subir el paquete a Chrome, sin enviarlo a revisión (hecho).** *Add new item*, elegir el ZIP. Anotar el *Item ID* y, en *Package > View public key*, copiar la clave pública.
 3. **Poner esa clave pública en `key`** del `manifest.json` (hecho). Así la copia de desarrollo queda con el mismo ID que la tienda.
 4. **Autorizar en PyroStudio** el ID de Chrome (`ddngcmnjkbaoioajkidjdbkgcafnliga`) y publicar esa versión de PyroStudio.
-5. **Enviar a revisión en Chrome** sin la publicación automática (*desmarcar la casilla al enviar*). Aprobada, hay 30 días para publicarla a mano: hacerlo cuando la versión de PyroStudio del paso 4 ya esté disponible.
-6. **Edge:** enviarla con visibilidad *Hidden*. Una vez aprobada, tomar su ID, autorizarlo en PyroStudio, publicar esa versión y cambiar la visibilidad a *Public*.
+5. **Publicar en Chrome (hecho, 0.4.0):** [ficha pública](https://chromewebstore.google.com/detail/ragnos-devtools/ddngcmnjkbaoioajkidjdbkgcafnliga).
+6. **Subir la 0.4.1 a Chrome** (*Package > Upload new package*). En la misma visita, completar la ficha: pegar en *Description* los textos de abajo, uno por idioma (hoy solo hay una frase en inglés), y poner la dirección de la política de privacidad, que no aparece en la ficha pública.
+7. **Edge:** enviarla con visibilidad *Hidden*. Una vez aprobada, tomar su ID, autorizarlo en PyroStudio, publicar esa versión y cambiar la visibilidad a *Public*.
 
 Si la extensión sale antes que la versión de PyroStudio que la autoriza, todo funciona menos **Enviar a PyroStudio**, que pide actualizar PyroStudio.
 
