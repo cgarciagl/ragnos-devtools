@@ -22,8 +22,8 @@ Como comparten el ID, no se pueden tener en el mismo perfil de Chrome la copia d
 2. **Subir el paquete a Chrome, sin enviarlo a revisión (hecho).** *Add new item*, elegir el ZIP. Anotar el *Item ID* y, en *Package > View public key*, copiar la clave pública.
 3. **Poner esa clave pública en `key`** del `manifest.json` (hecho). Así la copia de desarrollo queda con el mismo ID que la tienda.
 4. **Autorizar en PyroStudio** el ID de Chrome (`ddngcmnjkbaoioajkidjdbkgcafnliga`) y publicar esa versión de PyroStudio.
-5. **Publicar en Chrome (hecho, 0.4.0):** [ficha pública](https://chromewebstore.google.com/detail/ragnos-devtools/ddngcmnjkbaoioajkidjdbkgcafnliga).
-6. **Subir la 0.4.1 a Chrome** (*Package > Upload new package*). En la misma visita, completar la ficha: pegar en *Description* los textos de abajo, uno por idioma (hoy solo hay una frase en inglés), y poner la dirección de la política de privacidad, que no aparece en la ficha pública.
+5. **Publicar en Chrome (hecho, hoy con la 0.4.1):** [ficha pública](https://chromewebstore.google.com/detail/ragnos-devtools/ddngcmnjkbaoioajkidjdbkgcafnliga).
+6. **Subir la 0.4.2 a Chrome** (*Package > Upload new package*): la ayuda en portugués abre la documentación en portugués. En la misma visita, en *Store listing*, elegir cada idioma y pegar en *Description* su texto de abajo: hoy la descripción sale en inglés en todos.
 7. **Edge:** enviarla con visibilidad *Hidden*. Una vez aprobada, tomar su ID, autorizarlo en PyroStudio, publicar esa versión y cambiar la visibilidad a *Public*.
 
 Si la extensión sale antes que la versión de PyroStudio que la autoriza, todo funciona menos **Enviar a PyroStudio**, que pide actualizar PyroStudio.
@@ -109,12 +109,12 @@ It does not collect or send data, asks for no access to any site, and its code i
 ### Descripción en portugués
 
 ```text
-O Ragnos DevTools adiciona um painel às ferramentas de desenvolvimento (F12) para entender o que faz uma aplicação criada com o framework Ragnos.
+O Ragnos DevTools adiciona um painel às ferramentas de desenvolvimento (F12) para entender o que uma aplicação criada com o framework Ragnos está fazendo.
 
 REQUISIÇÕES
-• Cada requisição aparece com o nome que tem no Ragnos: «Clientes · Salvar» em vez de uma rota interna.
+• Cada requisição aparece com o nome que tem no Ragnos: “Clientes · Salvar” em vez de uma rota interna.
 • Se algo não foi salvo, você vê quais campos falharam e por quê. Se o servidor falhou, vê a mensagem, o arquivo e a linha.
-• «Por que não vejo?» explica qual grupo ou permissão impede abrir um módulo e quais filtros ocultam registros.
+• “Por que não vejo?” explica qual grupo ou permissão impede abrir um módulo e quais filtros ocultam registros.
 • Mostra as consultas SQL executadas e o tempo de cada uma.
 
 COPIAR PARA A IA
@@ -128,7 +128,7 @@ ENVIAR AO PYROSTUDIO
 Abre uma consulta no PyroStudio, o gerenciador de bancos de dados, sem executá-la. É opcional e requer o PyroStudio 2.0 ou posterior.
 
 DO QUE VOCÊ PRECISA
-Uma aplicação feita com o Ragnos. Para ver o SQL, as permissões e as linhas do código, adiciona-se um arquivo ao projeto, que só funciona em desenvolvimento.
+Uma aplicação feita com o Ragnos. Para ver o SQL, as permissões e as linhas do código, você adiciona ao projeto um arquivo que só funciona em desenvolvimento.
 
 PRIVACIDADE
 Não coleta nem envia dados, não pede acesso a nenhum site e o seu código é público.

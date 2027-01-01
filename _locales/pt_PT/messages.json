@@ -24,7 +24,7 @@
     "message": "Verificar páginas"
   },
   "checkHint": {
-    "message": "Consulta cada módulo com a sua sessão e mostra a resposta"
+    "message": "Abre cada módulo com a sua sessão e mostra a resposta"
   },
   "docsLink": {
     "message": "Documentação da API"
@@ -102,10 +102,10 @@
     "message": "$1 não foi encontrado. Verifique a URL base e se o site é uma aplicação Ragnos com OpenAPI."
   },
   "errorDenied": {
-    "message": "A aplicação não mostra a descrição da sua API. Em produção, entre como administrador; ela também pode estar desativada com $$Ragnos_openapi_enabled."
+    "message": "A aplicação não mostra a descrição da sua API. Em produção, faça login como administrador; ela também pode estar desativada com $$Ragnos_openapi_enabled."
   },
   "errorServer": {
-    "message": "O servidor respondeu com o erro $1. Verifique os registros em writable/logs."
+    "message": "O servidor respondeu com o erro $1. Verifique os logs em writable/logs."
   },
   "errorTimeout": {
     "message": "O servidor demorou demais para responder."
@@ -135,7 +135,7 @@
     "message": "Detalhes da requisição"
   },
   "requestsEmpty": {
-    "message": "Use a sua aplicação: cada requisição aparecerá aqui. Elas são anotadas enquanto o DevTools está aberto."
+    "message": "Use a sua aplicação: cada requisição aparecerá aqui. Elas são registradas enquanto o DevTools está aberto."
   },
   "requestsFound": {
     "message": "Requisições: $1. Com problemas: $2."
@@ -285,7 +285,7 @@
     "message": "Como adicionar"
   },
   "helperUrl": {
-    "message": "https://ragnos.build/docs/en/herramientas/devtools/#ayudante"
+    "message": "https://ragnos.build/docs/pt/herramientas/devtools/#ayudante"
   },
   "accForbidden": {
     "message": "O usuário ($1) não pode entrar neste módulo."
@@ -348,7 +348,7 @@
     "message": "O PyroStudio não pôde receber a consulta. Copie-a e cole-a no PyroStudio."
   },
   "pyroNotFound": {
-    "message": "Abra o PyroStudio e ative Settings > SQL Editor > Receive queries from the browser. É necessário o PyroStudio 2.0 ou posterior."
+    "message": "Abra o PyroStudio e ative Configurações > Editor SQL > Receber consultas do navegador. É necessário ter o PyroStudio 2.0 ou posterior."
   },
   "pyroForbidden": {
     "message": "O PyroStudio ainda não autoriza esta extensão. Atualize o PyroStudio."
@@ -372,7 +372,7 @@
     "message": "Requisição de uma aplicação Ragnos: $1"
   },
   "aiIntro": {
-    "message": "Ragnos é um framework PHP baseado no CodeIgniter 4. Guia para assistentes: $1"
+    "message": "O Ragnos é um framework PHP baseado no CodeIgniter 4. Guia para assistentes: $1"
   },
   "aiHidden": {
     "message": "Os dados foram substituídos por ?."
